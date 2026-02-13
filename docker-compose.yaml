@@ -1,0 +1,14 @@
+# Very simple docker-compose file to run the app on http://localhost:3000 (or http://127.0.0.1:3000).
+#
+# For more examples, such running big-AGI alongside a web browsing service, see the `docs/docker` folder.
+
+services:
+  aigc-club:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aigc-club:latest
+    container_name: aigc-club
+    ports:
+      - "3325:3000"
+    restart: always
